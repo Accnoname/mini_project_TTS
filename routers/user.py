@@ -13,6 +13,8 @@ router = APIRouter(prefix="/users", tags=["users"])
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
+# Dependency xác thực (Authentication):
+# Tự động tách Bearer token từ Header `Authorization`, giải mã JWT và truy vấn User tương ứng trong DB.
 def get_current_user(
     credentials: Annotated[
         HTTPAuthorizationCredentials | None,
@@ -20,6 +22,7 @@ def get_current_user(
     ],
     session: SessionDep,
 ) -> User:
+    # Header WWW-Authenticate: Bearer là chuẩn HTTP báo cho client biết API yêu cầu Bearer Token.
     unauthorized = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Invalid or missing access token",
@@ -46,6 +49,8 @@ def get_current_user(
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
+# Dependency phân quyền (Authorization):
+# Phân biệt 401 (chưa đăng nhập / token lỗi) và 403 (đã đăng nhập nhưng không đủ quyền admin).
 def require_admin(current_user: CurrentUser) -> User:
     if current_user.role != "admin":
         raise HTTPException(

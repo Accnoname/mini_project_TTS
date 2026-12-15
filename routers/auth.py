@@ -19,6 +19,7 @@ from utils.passwork_hash import hash_password, verify_password
 
 logger = logging.getLogger("auth_api")
 router = APIRouter(prefix="/auth", tags=["auth"])
+# `auto_error=False` để ta tự trả về lỗi 401 tùy chỉnh thay vì lỗi 403 mặc định của FastAPI HTTPBearer.
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
@@ -29,6 +30,7 @@ bearer_scheme = HTTPBearer(auto_error=False)
 )
 def register(data: UserRegister, session: SessionDep) -> UserPublic:
     email = str(data.email)
+    # Kiểm tra trùng email trước để trả 409 Conflict thân thiện.
     existing_user = session.exec(select(User).where(User.email == email)).first()
     if existing_user:
         raise HTTPException(
@@ -44,11 +46,13 @@ def register(data: UserRegister, session: SessionDep) -> UserPublic:
     try:
         session.commit()
     except IntegrityError:
+        # Phòng trường hợp race condition (2 request cùng đăng ký 1 email cùng mili-giây).
         session.rollback()
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="Email is already registered",
         )
+    # Refresh để lấy lại `id` và `role` mặc định vừa được DB sinh ra.
     session.refresh(user)
     logger.info("Registered new user id=%s email=%s", user.id, user.email)
 
@@ -59,6 +63,7 @@ def register(data: UserRegister, session: SessionDep) -> UserPublic:
 def login(data: UserLogin, session: SessionDep) -> Token:
     email = str(data.email)
     user = session.exec(select(User).where(User.email == email)).first()
+    # Trả chung 1 thông báo "Invalid email or password" để tránh kẻ xấu dò xem email nào đã tồn tại (User Enumeration).
     if user is None or not verify_password(data.password, user.hashed_password):
         logger.warning("Failed login attempt for email=%s", email)
         raise HTTPException(
@@ -66,6 +71,7 @@ def login(data: UserLogin, session: SessionDep) -> Token:
             detail="Invalid email or password",
         )
 
+    # Cấp JWT 2 tầng: access_token (ngắn hạn) + refresh_token (dài hạn).
     access_token = create_access_token(subject=str(user.id))
     refresh_token = create_refresh_token(subject=str(user.id))
     logger.info("User logged in id=%s", user.id)
@@ -74,6 +80,7 @@ def login(data: UserLogin, session: SessionDep) -> Token:
 
 @router.post("/token/refresh", response_model=Token)
 def refresh_token(data: RefreshTokenRequest, session: SessionDep) -> Token:
+    # Bắt buộc expected_type="refresh" để chặn việc lấy access_token đi xin cấp token mới.
     payload = decode_token(data.refresh_token, expected_type="refresh")
     if payload is None:
         raise HTTPException(
@@ -106,6 +113,7 @@ def refresh_token(data: RefreshTokenRequest, session: SessionDep) -> Token:
 def logout(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ):
+    """Thu hồi access_token hiện tại bằng cách đưa `jti` vào blacklist."""
     if credentials is None or not revoke_token(credentials.credentials, expected_type="access"):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

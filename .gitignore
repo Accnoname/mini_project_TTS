@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+auth.db
+speckit-lab/
+PROGRESS.md
+LESSON_NOTES.md
+LEARNING_GUIDE.md

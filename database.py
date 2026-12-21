@@ -1,8 +1,5 @@
-import os
 from typing import Annotated
 
-from dotenv import load_dotenv
-from sqlalchemy import URL
 from fastapi import Depends
 from sqlmodel import Session, SQLModel, create_engine
 
@@ -11,15 +8,13 @@ from models.auth_session import AuthSession as _AuthSession  # noqa: F401
 from models.user_models import User as _User  # noqa: F401
 
 
-load_dotenv()
-if os.getenv("MYSQL_HOST"):
-    database_url = URL.create(
-        "mysql+pymysql", username="auth_app", password=os.environ["MYSQL_PASSWORD"],
-        host=os.environ["MYSQL_HOST"], database="auth",
-    )
-    engine = create_engine(database_url, pool_pre_ping=True)
-else:
-    engine = create_engine("sqlite:///./auth.db", connect_args={"check_same_thread": False})
+DATABASE_URL = "sqlite:///./auth.db"
+
+# `check_same_thread=False` chỉ cần cho SQLite vì FastAPI xử lý nhiều request trên các thread khác nhau.
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False},
+)
 
 
 def create_db_and_tables() -> None:

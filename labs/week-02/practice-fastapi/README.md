@@ -20,4 +20,3 @@ Compose dùng `Dockerfile.dev` để tải lại code khi sửa. Để kiểm tr
 
 - [Ghi chép về image, lệnh Dockerfile, volume và network](LESSON_NOTES.md)
 - [Tiến độ tự đánh giá khi làm bài](PROGRESS.md)
-- [Bài tích hợp Tuần 2 với API xác thực và Next.js](../../../docs/week-02.md)

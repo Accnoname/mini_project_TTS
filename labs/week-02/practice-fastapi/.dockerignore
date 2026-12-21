@@ -1,0 +1,17 @@
+# Không copy thông tin nhạy cảm vào Image
+.env
+.env.*
+
+# Không copy lịch sử Git & file tạm Python
+.git
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Không cần copy các file cấu hình Docker vào bên trong Image
+Dockerfile*
+docker-compose*.yml
+.dockerignore

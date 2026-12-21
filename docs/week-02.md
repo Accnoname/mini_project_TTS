@@ -1,5 +1,7 @@
 # Tuần 2 · Chạy ứng dụng qua Docker Compose
 
+Trước khi tích hợp, mình đã thực hành Dockerfile, volume và reverse proxy bằng một API đếm lượt truy cập. [Bài thực hành Docker và ghi chép](../labs/week-02/practice-fastapi/)
+
 Trình duyệt đi qua Nginx để mở Next.js ở `/` và gọi lại FastAPI Tuần 1 ở `/api/`. MySQL lưu user và phiên đăng nhập. MongoDB và Redis chạy trên mạng nội bộ, có volume và health check riêng để dùng cho các bài tiếp theo.
 
 ## Khởi động

@@ -1,4 +1,5 @@
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, status
@@ -29,6 +30,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Auth API Demo",
+    root_path=os.getenv("ROOT_PATH", ""),
     version="1.0.0",
     lifespan=lifespan,
 )

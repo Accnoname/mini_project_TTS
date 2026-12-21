@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!main.py
+!database.py
+!models/
+!routers/
+!schemas/
+!utils/
+!scripts/
+**/__pycache__

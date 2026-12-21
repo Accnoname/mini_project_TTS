@@ -7,3 +7,5 @@ speckit-lab/
 PROGRESS.md
 LESSON_NOTES.md
 LEARNING_GUIDE.md
+frontend/node_modules/
+frontend/.next/

@@ -5,3 +5,4 @@ pyjwt
 pwdlib[argon2]
 pydantic[email]
 python-dotenv
+pymysql[rsa]

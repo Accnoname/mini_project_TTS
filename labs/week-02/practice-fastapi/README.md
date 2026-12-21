@@ -30,6 +30,7 @@ Kết quả mong đợi là `pong` ở môi trường `dev` và hai giá trị `
 Mở http://localhost:8088 rồi bấm **Kiểm tra kết nối**. Trang hiển thị lượt truy cập Redis và trạng thái MySQL. Swagger nằm tại http://localhost:8088/api/docs.
 
 Compose dev dùng `Dockerfile.dev` cho API và target `dev` cho frontend để tải lại code khi sửa.
+Hai dịch vụ dùng polling để nhận thay đổi file qua bind mount trên Docker Desktop cho Windows.
 
 ## Chạy production
 

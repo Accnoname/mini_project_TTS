@@ -26,6 +26,7 @@ services:
       - ./main.py:/app/main.py:ro
     environment:
       APP_ENV: dev
+      WATCHFILES_FORCE_POLLING: "true"
       REDIS_HOST: redis
       MYSQL_HOST: mysql
       MYSQL_DATABASE: ${MYSQL_DATABASE:-docker_practice}
@@ -47,6 +48,8 @@ services:
       context: frontend
       target: dev
     restart: unless-stopped
+    environment:
+      WATCHPACK_POLLING: "true"
     volumes:
       - ./frontend/app:/app/app:ro
     healthcheck:

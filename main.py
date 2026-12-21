@@ -65,6 +65,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 # Gắn các router con vào app chính để tách module gọn gàng.
 app.include_router(auth_router)
+app.include_router(auth_router, prefix="/auth", include_in_schema=False)
 app.include_router(user_router)
 
 

@@ -7,7 +7,7 @@ from sqlmodel import select
 from database import SessionDep
 from models.user_models import User
 from schemas.user_schema import UserPublic
-from utils.jwt_handler import decode_access_token
+from utils.jwt_handler import access_user_id
 
 router = APIRouter(prefix="/users", tags=["users"])
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -31,15 +31,9 @@ def get_current_user(
     if credentials is None:
         raise unauthorized
 
-    subject = decode_access_token(credentials.credentials)
-    if subject is None:
+    user_id = access_user_id(session, credentials.credentials)
+    if user_id is None:
         raise unauthorized
-
-    try:
-        user_id = int(subject)
-    except ValueError:
-        raise unauthorized
-
     user = session.get(User, user_id)
     if user is None:
         raise unauthorized

@@ -4,6 +4,7 @@ from fastapi import Depends
 from sqlmodel import Session, SQLModel, create_engine
 
 # Bắt buộc import model ở đây để SQLModel đăng ký bảng vào metadata trước khi gọi create_all().
+from models.auth_session import AuthSession as _AuthSession  # noqa: F401
 from models.user_models import User as _User  # noqa: F401
 
 

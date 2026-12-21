@@ -9,5 +9,5 @@ class Token(BaseModel):
 
 
 class RefreshTokenRequest(BaseModel):
-    """Payload client gửi lên endpoint /auth/token/refresh."""
+    """Payload client gửi lên endpoint /token/refresh."""
     refresh_token: str

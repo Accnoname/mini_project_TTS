@@ -2,3 +2,4 @@ fastapi==0.115.0
 uvicorn[standard]==0.32.0
 gunicorn==23.0.0
 redis==5.2.0
+pymysql[rsa]==1.1.2

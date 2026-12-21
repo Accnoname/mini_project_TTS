@@ -11,3 +11,4 @@ Quy ước trạng thái:
 - [x] Docker Volume: hiểu `Bind mount` (dev auto-reload) vs `Named volume` (`redis_data`, `docker compose down` vs `down -v`)
 - [~] Docker Compose & Network: nối `api` $\rightarrow$ `redis` bằng tên service (`REDIS_HOST=redis`), `healthcheck` — *cần tự viết lại `docker-compose.yml` không nhìn mẫu*
 - [~] Nginx Reverse Proxy: `proxy_pass http://api:8000/` — *cần tự sửa/viết `nginx.conf` và test `http://localhost:8088/api/visit`*
+- [~] Bổ sung container Next.js 15, MySQL và cấu hình Compose production. Frontend ở `/`, API ở `/api/` — *cần tự chạy lại dev/prod và giải thích luồng kết nối từ trình duyệt đến Redis, MySQL*

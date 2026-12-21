@@ -10,6 +10,7 @@ __pycache__/
 *.pyo
 .venv/
 venv/
+frontend/
 
 # Không cần copy các file cấu hình Docker vào bên trong Image
 Dockerfile*

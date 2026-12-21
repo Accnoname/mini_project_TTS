@@ -1,6 +1,16 @@
 # Tuần 2 · Thực hành Docker với FastAPI và Redis
 
-Bài thực hành từ thư mục học `ghichep-docker/practice-fastapi`. Khi gọi `GET /api/visit`, Nginx chuyển yêu cầu tới FastAPI. FastAPI tăng bộ đếm trong Redis và trả số lượt hiện tại. Bài còn có một service MongoDB để thực hành volume và health check.
+Bài thực hành từ thư mục học `ghichep-docker/practice-fastapi`. Nginx chuyển `/` tới frontend Next.js 15 và `/api/` tới FastAPI. API tăng bộ đếm trong Redis ở `/api/visit` và kiểm tra MySQL bằng truy vấn `SELECT 1` ở `/api/database`. MongoDB có volume và health check riêng.
+
+## Chuẩn bị cấu hình
+
+Chạy từ thư mục này. Lần cài đầu, sao chép `.env.example` thành `.env`, điền hai mật khẩu riêng cho `MYSQL_PASSWORD` và `MYSQL_ROOT_PASSWORD`. Có thể tạo từng giá trị bằng `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Compose tạo database và user MySQL trong lần khởi động đầu tiên. Giữ cấu hình mật khẩu khớp với dữ liệu trong volume khi khởi động lại.
 
 ## Chạy thử
 
@@ -11,12 +21,28 @@ docker compose up --build -d --wait
 Invoke-RestMethod http://localhost:8088/api/ping
 Invoke-RestMethod http://localhost:8088/api/visit
 Invoke-RestMethod http://localhost:8088/api/visit
+Invoke-RestMethod http://localhost:8088/api/database
 docker compose down
 ```
 
 Kết quả mong đợi là `pong` ở môi trường `dev` và hai giá trị `visits` liên tiếp. Redis dùng named volume nên bộ đếm tiếp tục từ giá trị cũ khi chạy lại. Nếu cổng 8088 đang bận, đặt `$env:LAB_HTTP_PORT = '18088'` và dùng cổng 18088 cho các lệnh gọi API.
 
-Compose dùng `Dockerfile.dev` để tải lại code khi sửa. Để kiểm tra bản đóng gói nhiều giai đoạn, chạy `docker build -f Dockerfile.prod -t practice-fastapi:prod .`.
+Mở http://localhost:8088 rồi bấm **Kiểm tra kết nối**. Trang hiển thị lượt truy cập Redis và trạng thái MySQL. Swagger nằm tại http://localhost:8088/api/docs.
+
+Compose dev dùng `Dockerfile.dev` cho API và target `dev` cho frontend để tải lại code khi sửa.
+
+## Chạy production
+
+`docker-compose.prod.yml` chạy độc lập với sáu service gồm Nginx, frontend, API, MySQL, Redis và MongoDB. API dùng `Dockerfile.prod`, frontend dùng bản build standalone. MySQL, Redis và MongoDB lưu dữ liệu vào named volume. Chỉ Nginx mở cổng trên máy chủ.
+
+```powershell
+docker compose -f docker-compose.prod.yml up --build -d --wait
+docker compose -f docker-compose.prod.yml ps
+docker compose -f docker-compose.prod.yml exec nginx nginx -t
+docker compose -f docker-compose.prod.yml down
+```
+
+Dùng cùng các địa chỉ kiểm tra như bản dev. Dừng bản dev trước khi chuyển sang prod để nhường cổng 8088. Lệnh `down` giữ lại volume.
 
 - [Ghi chép về image, lệnh Dockerfile, volume và network](LESSON_NOTES.md)
 - [Tiến độ tự đánh giá khi làm bài](PROGRESS.md)

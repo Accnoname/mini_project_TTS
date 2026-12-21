@@ -1,6 +1,6 @@
 # Tuần 2 · Thực hành Docker
 
-Bài tập nằm trong [labs/week-02/practice-fastapi](../labs/week-02/practice-fastapi/). Hướng dẫn trong thư mục này dùng Docker Compose để chạy Nginx, FastAPI, Redis và MongoDB. Có thể gọi `/api/visit` hai lần để kiểm tra bộ đếm trong Redis.
+Bài tập nằm trong [labs/week-02/practice-fastapi](../labs/week-02/practice-fastapi/). Docker Compose dev và prod chạy Nginx, Next.js 15, FastAPI, MySQL, Redis và MongoDB. Truy cập `/` để mở frontend và bấm kiểm tra kết nối. Frontend gọi `/api/visit` để tăng bộ đếm Redis và `/api/database` để kiểm tra MySQL.
 
 - [Hướng dẫn chạy lab](../labs/week-02/practice-fastapi/README.md)
 - [Ghi chép khi thực hành](../labs/week-02/practice-fastapi/LESSON_NOTES.md)

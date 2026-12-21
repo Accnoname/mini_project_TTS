@@ -9,16 +9,11 @@ from database import SessionDep
 from models.user_models import User
 from schemas.token_schema import RefreshTokenRequest, Token
 from schemas.user_schema import UserLogin, UserPublic, UserRegister
-from utils.jwt_handler import (
-    create_access_token,
-    create_refresh_token,
-    decode_token,
-    revoke_token,
-)
-from utils.passwork_hash import hash_password, verify_password
+from utils.jwt_handler import end_session, rotate_tokens, start_session
+from utils.password_hash import hash_password, verify_password
 
 logger = logging.getLogger("auth_api")
-router = APIRouter(prefix="/auth", tags=["auth"])
+router = APIRouter(tags=["auth"])
 # `auto_error=False` để ta tự trả về lỗi 401 tùy chỉnh thay vì lỗi 403 mặc định của FastAPI HTTPBearer.
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -71,54 +66,27 @@ def login(data: UserLogin, session: SessionDep) -> Token:
             detail="Invalid email or password",
         )
 
-    # Cấp JWT 2 tầng: access_token (ngắn hạn) + refresh_token (dài hạn).
-    access_token = create_access_token(subject=str(user.id))
-    refresh_token = create_refresh_token(subject=str(user.id))
     logger.info("User logged in id=%s", user.id)
-    return Token(access_token=access_token, refresh_token=refresh_token)
+    return start_session(session, user.id)
 
 
 @router.post("/token/refresh", response_model=Token)
 def refresh_token(data: RefreshTokenRequest, session: SessionDep) -> Token:
-    # Bắt buộc expected_type="refresh" để chặn việc lấy access_token đi xin cấp token mới.
-    payload = decode_token(data.refresh_token, expected_type="refresh")
-    if payload is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or expired refresh token",
-        )
-
-    try:
-        user_id = int(payload["sub"])
-    except ValueError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid token subject",
-        )
-
-    user = session.get(User, user_id)
-    if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="User not found",
-        )
-
-    new_access_token = create_access_token(subject=str(user.id))
-    new_refresh_token = create_refresh_token(subject=str(user.id))
-    logger.info("Refreshed token for user id=%s", user.id)
-    return Token(access_token=new_access_token, refresh_token=new_refresh_token)
+    pair = rotate_tokens(session, data.refresh_token)
+    if pair is None:
+        raise HTTPException(status_code=401, detail="Invalid or expired refresh token")
+    return pair
 
 
-@router.post("/logout", status_code=status.HTTP_200_OK)
+@router.post("/logout")
 def logout(
+    session: SessionDep,
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ):
-    """Thu hồi access_token hiện tại bằng cách đưa `jti` vào blacklist."""
-    if credentials is None or not revoke_token(credentials.credentials, expected_type="access"):
+    if credentials is None or not end_session(session, credentials.credentials):
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
+            status_code=401,
             detail="Invalid or missing access token",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    logger.info("User logged out (token revoked)")
     return {"message": "Logged out successfully"}

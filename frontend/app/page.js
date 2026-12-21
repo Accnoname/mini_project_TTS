@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 async function request(path, options) {
   const response = await fetch("/api" + path, options);
@@ -12,7 +12,8 @@ async function request(path, options) {
 export default function Account() {
   const [session, setSession] = useState(null);
   const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(true);
+  useEffect(() => setBusy(false), []);
 
   async function submit(event) {
     event.preventDefault();
@@ -62,7 +63,7 @@ export default function Account() {
         <p>{session.user.email}</p>
         <p>Vai trò: {session.user.role}</p>
         <button disabled={busy} onClick={logout}>Đăng xuất</button>
-      </section> : <form onSubmit={submit}>
+      </section> : <form method="post" onSubmit={submit}>
         <label>Email<input name="email" type="email" autoComplete="username" required /></label>
         <label>Mật khẩu<input name="password" type="password" autoComplete="current-password" required minLength={8} /></label>
         <div><button disabled={busy} value="login">Đăng nhập</button>

@@ -1,0 +1,95 @@
+name: auth-week3
+x-app: &app
+  build:
+    context: .
+    target: runtime
+  environment: &environment
+    SECRET_KEY: ${SECRET_KEY:?Run python -m scripts.setup_env}
+    DATABASE_URL: mysql+pymysql://${MYSQL_USER:-supermarket}:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE:-supermarket}?charset=utf8mb4
+    REDIS_URL: redis://redis:6379/0
+    MONGO_URL: mongodb://mongo:27017
+    MONGO_DATABASE: ${MONGO_DATABASE:-supermarket}
+    SYNC_TIMEZONE: ${SYNC_TIMEZONE:-Asia/Ho_Chi_Minh}
+    SYNC_HOUR: ${SYNC_HOUR:-2}
+  depends_on:
+    mysql:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    mongo:
+      condition: service_healthy
+
+services:
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:${API_PORT:-8013}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  worker:
+    <<: *app
+    command: ["python", "-m", "scripts.worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  mysql:
+    image: mysql:8.0
+    command: ["--slow-query-log=ON", "--long-query-time=0.1", "--slow-query-log-file=/var/lib/mysql/slow.log"]
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-supermarket}
+      MYSQL_USER: ${MYSQL_USER:-supermarket}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_HOST: "%"
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-13316}:3306"
+    volumes:
+      - week3_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-16389}:6379"
+    volumes:
+      - week3_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27028}:27017"
+    volumes:
+      - week3_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  week3_mysql:
+  week3_mongo:
+  week3_redis:

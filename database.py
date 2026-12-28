@@ -1,34 +1,31 @@
 from typing import Annotated
-
 from fastapi import Depends
-from sqlmodel import Session, SQLModel, create_engine
-
-# Bắt buộc import model ở đây để SQLModel đăng ký bảng vào metadata trước khi gọi create_all().
-from models.auth_session import AuthSession as _AuthSession  # noqa: F401
-from models.user_models import User as _User  # noqa: F401
-
-
-DATABASE_URL = "sqlite:///./auth.db"
-
-# `check_same_thread=False` chỉ cần cho SQLite vì FastAPI xử lý nhiều request trên các thread khác nhau.
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False},
-)
+from sqlalchemy import event
+from sqlmodel import Session, create_engine
+from config import DATABASE_URL
+import models  # noqa: F401 -- register all ORM tables for Alembic
 
 
-def create_db_and_tables() -> None:
-    """Tạo file DB và toàn bộ bảng nếu chưa tồn tại (không ghi đè bảng đã có)."""
-    SQLModel.metadata.create_all(engine)
+def make_engine(url: str):
+    options = {"pool_pre_ping": True}
+    if url.startswith("sqlite"):
+        options["connect_args"] = {"check_same_thread": False}
+    else:
+        options.update(pool_size=10, max_overflow=10, pool_recycle=1800, isolation_level="REPEATABLE READ")
+    db_engine = create_engine(url, **options)
+    if url.startswith("sqlite"):
+        @event.listens_for(db_engine, "connect")
+        def foreign_keys(connection, _):
+            connection.execute("PRAGMA foreign_keys=ON")
+    return db_engine
+
+
+engine = make_engine(DATABASE_URL)
 
 
 def get_session():
-    """Dependency cung cấp DB Session theo từng request.
-    Dùng `yield` giúp tự động mở session trước khi vào API và đóng session sau khi API trả kết quả.
-    """
     with Session(engine) as session:
         yield session
 
 
-# Type alias dùng Annotated để các router chỉ cần viết `session: SessionDep` thay vì lặp lại `Depends(get_session)`.
 SessionDep = Annotated[Session, Depends(get_session)]

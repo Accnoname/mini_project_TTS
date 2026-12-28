@@ -15,13 +15,6 @@ from scripts.seed_admin import seed_admin
 ACCOUNT = {"email": "learner@example.com", "password": "test-passphrase"}
 
 
-@pytest.fixture
-def engine(tmp_path, monkeypatch):
-    test_engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}", connect_args={"check_same_thread": False})
-    monkeypatch.setattr(database, "engine", test_engine)
-    yield test_engine
-    test_engine.dispose()
-
 
 def bearer(pair):
     return {"Authorization": "Bearer " + pair["access_token"]}

@@ -1,5 +1,7 @@
 # Tuần 1 · REST API xác thực
 
+> Đây là ghi chép phiên bản tuần 1. Backend hiện đã nâng cấp database ở tuần 3; dùng [README hiện tại](../README.md) để migrate, seed và chạy. File auth.db cũ được giữ nguyên và có importer tường minh.
+
 FastAPI, SQLModel, SQLite, Argon2 và JWT. Tài khoản và phiên đăng nhập được lưu trong `auth.db`.
 
 ## Chạy trên máy

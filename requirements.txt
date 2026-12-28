@@ -1,7 +1,12 @@
-﻿fastapi
+﻿fastapi>=0.115,<1
 uvicorn[standard]
-sqlmodel
+sqlmodel>=0.0.50,<0.1
 pyjwt
 pwdlib[argon2]
 pydantic[email]
 python-dotenv
+alembic>=1.14,<2
+redis>=5,<8
+pymongo>=4.10,<5
+pymysql[rsa]>=1.1,<2
+APScheduler>=3.11,<4

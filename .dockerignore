@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+.env.*
+*.db
+*.db-*
+__pycache__
+.pytest_cache
+labs
+speckit-lab
+artifacts

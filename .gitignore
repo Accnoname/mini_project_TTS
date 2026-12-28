@@ -7,3 +7,11 @@ speckit-lab/
 PROGRESS.md
 LESSON_NOTES.md
 LEARNING_GUIDE.md
+
+.env.*
+!.env.example
+*.db
+*.db-*
+.pytest_cache/
+artifacts/
+!docs/benchmarks/*.log

@@ -1,0 +1,216 @@
+INFO:     Started server process [34104]
+INFO:     Waiting for application startup.
+2026-12-24 16:49:39,669 | INFO | auth_api | Database ready (schema managed by Alembic)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:60873 (Press CTRL+C to quit)
+2026-12-24 16:49:39,834 | INFO | auth_api | request method=GET path=/ping status=200 response_ms=26.859
+2026-12-24 16:49:39,887 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:39,888 | INFO | auth_api | request method=GET path=/products status=200 response_ms=34.433
+2026-12-24 16:49:40,089 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,090 | INFO | auth_api | request method=GET path=/products status=200 response_ms=199.996
+2026-12-24 16:49:40,099 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,100 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.881
+2026-12-24 16:49:40,108 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,109 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.480
+2026-12-24 16:49:40,118 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,119 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.561
+2026-12-24 16:49:40,127 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,129 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.225
+2026-12-24 16:49:40,137 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,138 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.000
+2026-12-24 16:49:40,169 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,170 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.633
+2026-12-24 16:49:40,179 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,181 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.363
+2026-12-24 16:49:40,216 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,217 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.732
+2026-12-24 16:49:40,245 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,246 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.684
+2026-12-24 16:49:40,256 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,257 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.263
+2026-12-24 16:49:40,265 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,266 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.519
+2026-12-24 16:49:40,291 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,292 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.750
+2026-12-24 16:49:40,301 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,302 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.175
+2026-12-24 16:49:40,309 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,310 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.769
+2026-12-24 16:49:40,319 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,320 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.821
+2026-12-24 16:49:40,328 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,330 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.958
+2026-12-24 16:49:40,354 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,355 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.804
+2026-12-24 16:49:40,363 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,364 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.455
+2026-12-24 16:49:40,372 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,373 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.859
+2026-12-24 16:49:40,382 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,383 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.869
+2026-12-24 16:49:40,393 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,394 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.338
+2026-12-24 16:49:40,403 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,403 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.906
+2026-12-24 16:49:40,432 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,433 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.366
+2026-12-24 16:49:40,441 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,442 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.557
+2026-12-24 16:49:40,450 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,451 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.271
+2026-12-24 16:49:40,479 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,481 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.516
+2026-12-24 16:49:40,489 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,490 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.720
+2026-12-24 16:49:40,499 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,500 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.055
+2026-12-24 16:49:40,525 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,526 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.070
+2026-12-24 16:49:40,556 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,557 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.061
+2026-12-24 16:49:40,585 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,587 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.538
+2026-12-24 16:49:40,595 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,597 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.965
+2026-12-24 16:49:40,606 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,607 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.439
+2026-12-24 16:49:40,620 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,622 | INFO | auth_api | request method=GET path=/products status=200 response_ms=10.923
+2026-12-24 16:49:40,636 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,637 | INFO | auth_api | request method=GET path=/products status=200 response_ms=12.157
+2026-12-24 16:49:40,647 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,649 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.876
+2026-12-24 16:49:40,658 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,659 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.467
+2026-12-24 16:49:40,670 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,671 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.463
+2026-12-24 16:49:40,682 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,683 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.589
+2026-12-24 16:49:40,693 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,695 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.610
+2026-12-24 16:49:40,705 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,706 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.870
+2026-12-24 16:49:40,737 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,738 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.080
+2026-12-24 16:49:40,769 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,771 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.127
+2026-12-24 16:49:40,801 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,802 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.205
+2026-12-24 16:49:40,831 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,832 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.886
+2026-12-24 16:49:40,863 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,864 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.950
+2026-12-24 16:49:40,874 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,875 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.173
+2026-12-24 16:49:40,909 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,910 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.280
+2026-12-24 16:49:40,921 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,922 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.637
+2026-12-24 16:49:40,954 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,955 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.702
+2026-12-24 16:49:40,965 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,966 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.429
+2026-12-24 16:49:40,974 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,975 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.633
+2026-12-24 16:49:40,985 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,987 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.178
+2026-12-24 16:49:40,998 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:40,999 | INFO | auth_api | request method=GET path=/products status=200 response_ms=10.063
+2026-12-24 16:49:41,014 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,015 | INFO | auth_api | request method=GET path=/products status=200 response_ms=13.377
+2026-12-24 16:49:41,025 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,026 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.359
+2026-12-24 16:49:41,038 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,039 | INFO | auth_api | request method=GET path=/products status=200 response_ms=9.438
+2026-12-24 16:49:41,049 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,051 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.754
+2026-12-24 16:49:41,060 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,061 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.470
+2026-12-24 16:49:41,071 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,072 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.638
+2026-12-24 16:49:41,082 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,083 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.544
+2026-12-24 16:49:41,092 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,093 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.870
+2026-12-24 16:49:41,120 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,121 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.533
+2026-12-24 16:49:41,151 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,153 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.729
+2026-12-24 16:49:41,160 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,161 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.739
+2026-12-24 16:49:41,169 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,170 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.227
+2026-12-24 16:49:41,197 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,198 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.919
+2026-12-24 16:49:41,205 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,206 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.253
+2026-12-24 16:49:41,227 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,228 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.089
+2026-12-24 16:49:41,236 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,237 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.193
+2026-12-24 16:49:41,243 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,245 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.287
+2026-12-24 16:49:41,252 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,253 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.243
+2026-12-24 16:49:41,260 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,261 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.237
+2026-12-24 16:49:41,268 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,269 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.345
+2026-12-24 16:49:41,276 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,277 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.858
+2026-12-24 16:49:41,285 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,286 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.264
+2026-12-24 16:49:41,292 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,293 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.774
+2026-12-24 16:49:41,301 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,302 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.250
+2026-12-24 16:49:41,308 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,309 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.899
+2026-12-24 16:49:41,317 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,318 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.594
+2026-12-24 16:49:41,325 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,326 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.500
+2026-12-24 16:49:41,335 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,336 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.805
+2026-12-24 16:49:41,344 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,346 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.554
+2026-12-24 16:49:41,353 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,354 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.318
+2026-12-24 16:49:41,362 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,363 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.274
+2026-12-24 16:49:41,370 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,371 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.178
+2026-12-24 16:49:41,381 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,382 | INFO | auth_api | request method=GET path=/products status=200 response_ms=8.507
+2026-12-24 16:49:41,389 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,390 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.956
+2026-12-24 16:49:41,398 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,399 | INFO | auth_api | request method=GET path=/products status=200 response_ms=7.124
+2026-12-24 16:49:41,406 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,407 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.037
+2026-12-24 16:49:41,415 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,416 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.962
+2026-12-24 16:49:41,423 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,424 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.049
+2026-12-24 16:49:41,431 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,432 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.630
+2026-12-24 16:49:41,439 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,440 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.824
+2026-12-24 16:49:41,447 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,448 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.662
+2026-12-24 16:49:41,455 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,455 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.726
+2026-12-24 16:49:41,463 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,464 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.335
+2026-12-24 16:49:41,470 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,471 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.726
+2026-12-24 16:49:41,478 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,480 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.933
+2026-12-24 16:49:41,487 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,488 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.892
+2026-12-24 16:49:41,495 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,496 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.475
+2026-12-24 16:49:41,503 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,504 | INFO | auth_api | request method=GET path=/products status=200 response_ms=5.653
+2026-12-24 16:49:41,511 | INFO | catalog | Cache HIT key=products:v5:f8cccd32231bf5d15f27b032e42dc798eaaf40ccb674c02d384e83875fad42ea
+2026-12-24 16:49:41,512 | INFO | auth_api | request method=GET path=/products status=200 response_ms=6.502

@@ -1,40 +1,40 @@
 import argparse
 from getpass import getpass
-
 from pydantic import ValidationError
 from sqlmodel import Session, select
-
-from database import create_db_and_tables, engine
-from models.user_models import User
+from database import engine
+from models.user_models import Role, User
 from schemas.user_schema import UserRegister
+from services.rbac import seed_roles
 from utils.password_hash import hash_password
 
 
 def seed_admin(db: Session, data: UserRegister) -> bool:
-    existing = db.exec(select(User).where(User.email == data.email)).first()
+    seed_roles(db)
+    existing = db.exec(select(User).where(User.email == str(data.email))).first()
     if existing:
         if existing.role != "admin":
+            db.rollback()
             raise ValueError("Email already belongs to a regular user.")
+        db.commit()
         return False
-    db.add(User(email=str(data.email), hashed_password=hash_password(data.password), role="admin"))
+    role = db.exec(select(Role).where(Role.name == "admin")).one()
+    db.add(User(email=str(data.email), username=data.username or str(data.email),
+                password_hash=hash_password(data.password), full_name=data.full_name, roles=[role]))
     db.commit()
     return True
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Create an admin account for GET /users/all")
+    parser = argparse.ArgumentParser(description="Seed RBAC and create an admin (migrate first)")
     parser.add_argument("email")
     args = parser.parse_args()
     try:
         data = UserRegister(email=args.email, password=getpass("Admin password (8+ characters): "))
-    except ValidationError:
-        parser.exit(1, "Enter a valid email and a password with at least 8 characters.\n")
-    create_db_and_tables()
-    with Session(engine) as db:
-        try:
+        with Session(engine) as db:
             created = seed_admin(db, data)
-        except ValueError as error:
-            parser.exit(1, f"{error}\n")
+    except (ValidationError, ValueError) as error:
+        parser.exit(1, f"{error}\n")
     print("Admin created." if created else "Admin already exists.")
 
 

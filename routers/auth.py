@@ -1,12 +1,10 @@
 import logging
-
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import select
-
 from database import SessionDep
-from models.user_models import User
+from models.user_models import Role, User
 from schemas.token_schema import RefreshTokenRequest, Token
 from schemas.user_schema import UserLogin, UserPublic, UserRegister
 from utils.jwt_handler import end_session, rotate_tokens, start_session
@@ -14,79 +12,45 @@ from utils.password_hash import hash_password, verify_password
 
 logger = logging.getLogger("auth_api")
 router = APIRouter(tags=["auth"])
-# `auto_error=False` để ta tự trả về lỗi 401 tùy chỉnh thay vì lỗi 403 mặc định của FastAPI HTTPBearer.
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
-@router.post(
-    "/register",
-    response_model=UserPublic,
-    status_code=status.HTTP_201_CREATED,
-)
-def register(data: UserRegister, session: SessionDep) -> UserPublic:
-    email = str(data.email)
-    # Kiểm tra trùng email trước để trả 409 Conflict thân thiện.
-    existing_user = session.exec(select(User).where(User.email == email)).first()
-    if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Email is already registered",
-        )
-
-    user = User(
-        email=email,
-        hashed_password=hash_password(data.password),
-    )
+@router.post("/register", response_model=UserPublic, status_code=201)
+def register(data: UserRegister, session: SessionDep):
+    role = session.exec(select(Role).where(Role.name == "user")).first()
+    if role is None:
+        raise HTTPException(503, "Run the RBAC seed before registering users")
+    user = User(email=str(data.email), username=data.username or str(data.email),
+                full_name=data.full_name, password_hash=hash_password(data.password), roles=[role])
     session.add(user)
     try:
         session.commit()
     except IntegrityError:
-        # Phòng trường hợp race condition (2 request cùng đăng ký 1 email cùng mili-giây).
         session.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Email is already registered",
-        )
-    # Refresh để lấy lại `id` và `role` mặc định vừa được DB sinh ra.
+        raise HTTPException(409, "Email or username is already registered") from None
     session.refresh(user)
-    logger.info("Registered new user id=%s email=%s", user.id, user.email)
-
-    return UserPublic(id=user.id, email=user.email, role=user.role)
+    logger.info("Registered user id=%s", user.id)
+    return UserPublic(id=user.id, email=user.email, role=user.role, username=user.username, full_name=user.full_name)
 
 
 @router.post("/login", response_model=Token)
-def login(data: UserLogin, session: SessionDep) -> Token:
-    email = str(data.email)
-    user = session.exec(select(User).where(User.email == email)).first()
-    # Trả chung 1 thông báo "Invalid email or password" để tránh kẻ xấu dò xem email nào đã tồn tại (User Enumeration).
-    if user is None or not verify_password(data.password, user.hashed_password):
-        logger.warning("Failed login attempt for email=%s", email)
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password",
-        )
-
-    logger.info("User logged in id=%s", user.id)
-    return start_session(session, user.id)
+def login(data: UserLogin, request: Request, session: SessionDep):
+    user = session.exec(select(User).where(User.email == str(data.email))).first()
+    if user is None or not verify_password(data.password, user.password_hash) or not user.is_active:
+        raise HTTPException(401, "Invalid email or password")
+    return start_session(session, user.id, request.client.host if request.client else None, request.headers.get("user-agent"))
 
 
 @router.post("/token/refresh", response_model=Token)
-def refresh_token(data: RefreshTokenRequest, session: SessionDep) -> Token:
-    pair = rotate_tokens(session, data.refresh_token)
+def refresh_token(data: RefreshTokenRequest, request: Request, session: SessionDep):
+    pair = rotate_tokens(session, data.refresh_token, request.client.host if request.client else None, request.headers.get("user-agent"))
     if pair is None:
-        raise HTTPException(status_code=401, detail="Invalid or expired refresh token")
+        raise HTTPException(401, "Invalid or expired refresh token")
     return pair
 
 
 @router.post("/logout")
-def logout(
-    session: SessionDep,
-    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
-):
+def logout(session: SessionDep, credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme)):
     if credentials is None or not end_session(session, credentials.credentials):
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid or missing access token",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
+        raise HTTPException(401, "Invalid or missing access token", headers={"WWW-Authenticate": "Bearer"})
     return {"message": "Logged out successfully"}

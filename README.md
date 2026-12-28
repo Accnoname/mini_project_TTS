@@ -1,14 +1,18 @@
 # Mini Project TTS
 
-| Bài tập | Nội dung để mentor review | Hướng dẫn chạy |
-| --- | --- | --- |
-| Tuần 1 · REST API | Đăng ký, đăng nhập, đổi token một lần, đăng xuất, phân quyền admin và test. [Pull request Tuần 1](https://github.com/Accnoname/mini_project_TTS/pull/1) | [Chạy FastAPI trên máy](docs/week-01.md) |
-| Tuần 2 · Thực hành Docker | Next.js 15, FastAPI, MySQL, Redis, MongoDB và Nginx. Compose dev/prod, frontend ở `/`, API ở `/api/`. | [Chạy lab, xem ghi chép và tiến độ](labs/week-02/practice-fastapi/) |
-| Tuần 3 · Database Layer | MySQL ORM + Alembic, User–Role–Permission, Redis cache 30 giây, daily sync sang MongoDB, benchmark và test. | Hướng dẫn bên dưới |
+Repository tổng hợp bài tập backend theo tuần. **`main` là bản tích hợp các tuần đã hoàn thành**, không phải nhánh riêng của tuần 2. Backend ở thư mục gốc hiện là phiên bản tuần 3, tiếp tục cung cấp các API authentication từ tuần 1. Lab Docker tuần 2 nằm riêng trong `labs/week-02/practice-fastapi/`.
+
+| Bài tập | Nhánh riêng | Nội dung để mentor review | Hướng dẫn chạy |
+| --- | --- | --- | --- |
+| Tuần 1 · REST API | [tuan-1](https://github.com/Accnoname/mini_project_TTS/tree/tuan-1) | Đăng ký, đăng nhập, đổi token một lần, đăng xuất, phân quyền admin và test. | [Ghi chép tuần 1](docs/week-01.md) |
+| Tuần 2 · Thực hành Docker | [tuan-2](https://github.com/Accnoname/mini_project_TTS/tree/tuan-2) | Next.js 15, FastAPI, MySQL, Redis, MongoDB và Nginx. Compose dev/prod, frontend ở `/`, API ở `/api/`. | [Chạy lab Docker](labs/week-02/practice-fastapi/) |
+| Tuần 3 · Database Layer | [tuan-3](https://github.com/Accnoname/mini_project_TTS/tree/tuan-3) | MySQL ORM + Alembic, User–Role–Permission, Redis cache 30 giây, daily sync sang MongoDB, benchmark và test. | Hướng dẫn bên dưới |
+
+Các nhánh tuần được giữ lại để xem đúng phiên bản đã nộp; không ghi đè lịch sử giữa các tuần. Giao diện/AI thử nghiệm không thuộc bài nộp backend tuần 3 và được lưu riêng tại nhánh local `wip/tuan-3-ui`.
 
 ## Chạy tuần 3
 
-Bài tuần 3 được bàn giao trên nhánh Git riêng **`tuan-3`**, tách từ `main`. Các commit tuần 1 và tuần 2 vẫn nằm trong lịch sử; phần nâng cấp database của tuần 3 được commit trên nhánh này.
+Bản tích hợp trên `main` chạy trực tiếp theo hướng dẫn dưới đây. Nếu muốn xem riêng phần bàn giao tuần 3, chuyển sang nhánh **`tuan-3`**:
 
 ```powershell
 git switch tuan-3
@@ -67,6 +71,8 @@ Các route xác thực dưới `/auth` vẫn tương thích. Ví dụ tạo sả
 
 Giá dùng chuỗi thập phân để giữ chính xác. SKU/slug UNIQUE, tiền DECIMAL(12,2), stock không âm, status chỉ nhận active/inactive/archived. PATCH cho phép xóa description/image_url bằng null; các trường bắt buộc không nhận null. Lỗi được bọc trong `error`; 401 chưa xác thực, 403 thiếu permission, 404 không tồn tại, 409 xung đột, 422 dữ liệu sai, 503 dịch vụ session không sẵn sàng.
 
+Lỗi 404/405 do framework cũng theo định dạng `error`. Khi truy vấn database thất bại, API trả 503 với thông báo chung; response không chứa SQL hoặc tham số truy vấn.
+
 ## Migration và dữ liệu tuần 1
 
 Schema được quản lý bằng Alembic, không tạo bảng trong startup:
@@ -120,3 +126,6 @@ Benchmark tạo Uvicorn tạm trên cổng trống và gọi HTTP loopback thậ
 - [Kiến trúc và quyết định kỹ thuật](docs/WEEK3_ARCHITECTURE.md)
 - [Kết quả test, benchmark và đối chiếu rubric](docs/WEEK3_TEST_REPORT.md)
 - [Đọc code và bảo vệ trước mentor](docs/WEEK3_REVIEW.md)
+- [Rà soát tên, Git và bản tích hợp tuần 1–3](docs/WEEK3_PRE_PUSH_REVIEW.md)
+
+Workflow [Backend checks](.github/workflows/backend-checks.yml) chạy compile, pytest cục bộ, kiểm tra Compose và pytest với MySQL/Redis/MongoDB thật trên GitHub Actions khi push `main`, `tuan-3` hoặc mở pull request vào `main`. File cấu hình CI được sinh tạm, không dùng mật khẩu trên máy phát triển.

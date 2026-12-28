@@ -135,7 +135,7 @@ Bằng chứng lưu trong repository: [results.json](benchmarks/results.json), [
 
 ## Bàn giao trên nhánh riêng
 
-Nhánh `tuan-3` được tách từ `main` tại commit `b1263bd`. Toàn bộ phần triển khai database tuần 3, migration, test và tài liệu được đưa vào commit local trên nhánh này. Không merge vào `main` và không push lên remote.
+Nhánh `tuan-3` được tách từ `main` tại commit `b1263bd`. Toàn bộ phần triển khai database tuần 3, migration, test và tài liệu được đưa vào commit local trên nhánh này ở lần bàn giao đầu. Theo yêu cầu tích hợp sau đó, tuần 3 được rà soát bổ sung để merge vào `main`; xem [báo cáo rà soát trước push](WEEK3_PRE_PUSH_REVIEW.md).
 
 Hai chỉnh sửa có sẵn của người dùng ở comment `main.py` và ghi chép lab tuần 2 được giữ trong working tree, không đưa vào commit tuần 3. Cấu hình và dữ liệu bí mật trong `.env`, `.env.week3`, SQLite, Docker volume và archive backup không được đưa vào Git. Các log benchmark đã kiểm tra được theo dõi tường minh để liên kết bằng chứng trong tài liệu hoạt động khi checkout sang máy khác.
 

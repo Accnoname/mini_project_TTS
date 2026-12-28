@@ -2,12 +2,14 @@ import logging
 from time import perf_counter
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request, status
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 import database
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from routers.products import router as products_router
 from routers.admin import router as admin_router
 from routers.auth import router as auth_router
@@ -33,7 +35,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Auth API Demo",
+    title="Mini Project TTS - Week 3 Database API",
     version="3.0.0",
     lifespan=lifespan,
 )
@@ -41,14 +43,21 @@ app = FastAPI(
 
 # Custom Exception Handler cho HTTPException (401, 403, 404, 409...):
 # Ép mọi lỗi HTTP trả về cùng một format JSON thống nhất để Frontend dễ parse.
-@app.exception_handler(HTTPException)
-async def http_exception_handler(request: Request, exc: HTTPException):
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
     logger.warning("HTTP %s on %s %s: %s", exc.status_code, request.method, request.url.path, exc.detail)
     return JSONResponse(
         status_code=exc.status_code,
         content={"error": {"status_code": exc.status_code, "detail": exc.detail}},
         headers=exc.headers,
     )
+
+
+@app.exception_handler(SQLAlchemyError)
+async def database_exception_handler(request: Request, exc: SQLAlchemyError):
+    # Exception strings can contain SQL parameters; only log the failure class.
+    logger.error("Database failure on %s %s: %s", request.method, request.url.path, type(exc).__name__)
+    return JSONResponse(status_code=503, content={"error": {"status_code": 503, "detail": "Database is unavailable"}})
 
 
 # Custom Exception Handler cho lỗi Validation (422):
@@ -98,7 +107,6 @@ def ready():
     from services.sync import mongo_db
     from redis import RedisError
     from pymongo.errors import PyMongoError
-    from sqlalchemy.exc import SQLAlchemyError
     try:
         with database.engine.connect() as connection:
             connection.execute(text("SELECT version FROM catalog_state WHERE id=1")).one()

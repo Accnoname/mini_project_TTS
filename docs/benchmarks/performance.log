@@ -1,5 +1,0 @@
-mode=no_cache requests=100 HTTP_mean_ms=14.801 HTTP_p95_ms=33.623 server_mean_ms=9.12 product_query_mean_ms=6.862
-mode=miss requests=100 HTTP_mean_ms=22.963 HTTP_p95_ms=40.484 server_mean_ms=16.015 product_query_mean_ms=6.297
-mode=hit requests=100 HTTP_mean_ms=13.897 HTTP_p95_ms=32.072 server_mean_ms=7.585 product_query_mean_ms=0.0
-index_before query_roundtrip_ms={'mean': 1.945, 'p50': 1.814, 'p95': 2.609, 'min': 1.539} plan=[{'id': 1, 'select_type': 'SIMPLE', 'table': 'products', 'partitions': None, 'type': 'index', 'possible_keys': None, 'key': 'PRIMARY', 'key_len': '4', 'ref': None, 'rows': 20, 'filtered': 3.33, 'Extra': 'Using where'}]
-index_after query_roundtrip_ms={'mean': 2.083, 'p50': 1.97, 'p95': 2.837, 'min': 1.599} plan=[{'id': 1, 'select_type': 'SIMPLE', 'table': 'products', 'partitions': None, 'type': 'ref', 'possible_keys': 'ix_products_category_status_id,ix_products_status_id', 'key': 'ix_products_category_status_id', 'key_len': '5', 'ref': 'const,const', 'rows': 100, 'filtered': 100.0, 'Extra': 'Using index condition'}]

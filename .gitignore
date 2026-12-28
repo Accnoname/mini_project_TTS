@@ -14,4 +14,3 @@ LEARNING_GUIDE.md
 *.db-*
 .pytest_cache/
 artifacts/
-!docs/benchmarks/*.log
